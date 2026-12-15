@@ -1,13 +1,13 @@
-# Liquid Glass One UI (módulo LSPosed / Vector)
+# Liquid Glass One UI (versión segura)
 
-Requisitos: dispositivo con root, y LSPosed o Vector activo.
+Cambios frente a la versión anterior:
+- Sin el hook global de animaciones, que era lo que tumbaba SystemUI.
+- Ámbito: solo Ajustes y SystemUI (sin One UI Home).
+- Notificación en gota apagada por defecto (experimental).
+- Todos los hooks están dentro de try/catch.
+- Corte automático: si un proceso arranca 4 veces en 60 s, el módulo no engancha nada.
+- Apagado de emergencia: crea el archivo /data/local/tmp/lg_disable (con root o adb) y reinicia.
+- Se desactiva solo si las animaciones del sistema están en cero.
 
-Compilar: abre la carpeta en Android Studio y ejecuta Build > Build APK, o sube el proyecto a GitHub
-y descarga el APK desde Actions > Build APK.
-
-Instalar:
-1. Instala el APK.
-2. En LSPosed/Vector activa el módulo con el ámbito: SystemUI, One UI Home y Ajustes.
-3. Abre la app del módulo, ajusta las opciones y pulsa Reiniciar SystemUI.
-
-Si algo falla, quita el módulo del ámbito. Los errores salen en el log de LSPosed con la etiqueta LiquidGlass.
+Prueba en orden: primero solo Ajustes; si va bien, añade SystemUI.
+Instalación: activa el módulo en LSPosed/Vector, marca el ámbito y reinicia esa app.
