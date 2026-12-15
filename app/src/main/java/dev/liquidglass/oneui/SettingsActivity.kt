@@ -34,9 +34,9 @@ class SettingsActivity : Activity() {
         }
         root.addView(text("Liquid Glass One UI", 24f))
         if (warn) root.addView(text("Activa el módulo en LSPosed/Vector y reabre esta app para que los ajustes se apliquen."))
-        root.addView(sw("Animaciones de resorte", "anim", true))
+        root.addView(sw("Módulo activo (apagado de emergencia)", "enabled", true))
         root.addView(sw("Interruptores líquidos", "sw", true))
-        root.addView(sw("Notificación en gota", "hu", true))
+        root.addView(sw("Notificación en gota (experimental, SystemUI)", "hu", false))
         root.addView(sw("Ajustar desenfoque", "blurOn", true))
         bar("Desenfoque", "blur", 14f, 40, " dp")
         bar("Rebote", "bounce", 45f, 100, " %")
